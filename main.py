@@ -1,16 +1,21 @@
-# This is a sample Python script.
+import numpy as np
 
-# Press Shift+F10 to execute it or replace it with your code.
-# Press Double Shift to search everywhere for classes, files, tool windows, actions, and settings.
+# створюємо масив з 200 випадкових чисел від -100 до 100
+arr = np.random.randint(-100, 101, size=200)
 
+# виводимо початковий масив
+print(f"Початковий масив: \n{arr}")
 
-def print_hi(name):
-    # Use a breakpoint in the code line below to debug your script.
-    print(f'Hi, {name}')  # Press Ctrl+F8 to toggle the breakpoint.
+# відфільтруємо додатні числа
+positive_numbers = arr[arr > 0]
 
+# замінюємо всі від’ємні значення на нулі
+arr[arr < 0] = 0
 
-# Press the green button in the gutter to run the script.
-if __name__ == '__main__':
-    print_hi('PyCharm')
+# обчислюємо середнє значення отриманого масиву
+average = arr.mean()
 
-# See PyCharm help at https://www.jetbrains.com/help/pycharm/
+# вивід результатів
+print(f"Додатні числа: \n{positive_numbers}")
+print(f"Масив після заміни від’ємних на нулі: \n{arr}")
+print(f"Середнє значення: \n{average}")
